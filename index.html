@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Group Scheduler</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div>
+          <h1>Study Group Scheduler</h1>
+          <p class="sub">Enter availability for multiple students and find common free times.</p>
+        </div>
+        <div class="headerActions">
+          <button id="resetAllBtn" class="btn btnSecondary" type="button">Reset All</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="panel">
+          <h2>Group Code</h2>
+
+          <div class="row split">
+            <div>
+              <label class="label" for="groupCode">Group code</label>
+              <input id="groupCode" class="input" placeholder="e.g., A1B2C3" />
+              <div class="hint">Create a group code, share it, and have everyone use the same code.</div>
+            </div>
+            <div class="row actions" style="align-content: end; margin-top: 0;">
+              <button id="createGroupBtn" class="btn" type="button">Create</button>
+              <button id="joinGroupBtn" class="btn btnSecondary" type="button">Join</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div id="groupStatus" class="hint"></div>
+          </div>
+
+          <h2>Add / Edit a Student</h2>
+
+          <div class="row">
+            <label class="label" for="studentName">Student name</label>
+            <input id="studentName" class="input" placeholder="e.g., Kai" />
+          </div>
+
+          <div class="row split">
+            <div>
+              <label class="label" for="dayStart">Start day</label>
+              <select id="dayStart" class="select"></select>
+            </div>
+            <div>
+              <label class="label" for="dayEnd">End day</label>
+              <select id="dayEnd" class="select"></select>
+            </div>
+          </div>
+
+          <div class="row split">
+            <div>
+              <label class="label" for="timeStart">Start time</label>
+              <input id="timeStart" class="input" type="time" value="09:00" step="1800" />
+            </div>
+            <div>
+              <label class="label" for="timeEnd">End time</label>
+              <input id="timeEnd" class="input" type="time" value="17:00" step="1800" />
+            </div>
+          </div>
+
+          <div class="row">
+            <label class="label">Availability grid</label>
+            <div class="hint">Click and drag to mark free times. 30-minute blocks.</div>
+          </div>
+
+          <div class="gridWrap">
+            <div id="availabilityGrid" class="grid" aria-label="Availability grid"></div>
+          </div>
+
+          <div class="row actions">
+            <button id="saveStudentBtn" class="btn" type="button">Save Student</button>
+            <button id="clearGridBtn" class="btn btnSecondary" type="button">Clear Grid</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Group</h2>
+
+          <div class="row">
+            <label class="label">Students</label>
+            <div id="studentsList" class="students"></div>
+          </div>
+
+          <div class="row">
+            <label class="label">Find common free times for</label>
+            <div id="studentPicker" class="picker"></div>
+            <div class="hint">Select at least 2 students.</div>
+          </div>
+
+          <div class="row actions">
+            <button id="computeBtn" class="btn" type="button">Find Common Times</button>
+          </div>
+
+          <div class="row">
+            <label class="label">Results</label>
+            <div id="results" class="results"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footerText">
+          Data is stored on the local server (SQLite). Keep this tab open while the server is running.
+        </div>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
